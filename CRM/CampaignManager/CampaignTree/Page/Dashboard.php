@@ -19,6 +19,13 @@ use Civi\Api4\Survey;
 
 class CRM_CampaignManager_CampaignTree_Page_Dashboard extends CRM_Core_Page {
 
+  /**
+   * Titles of the dashboard's tabs
+   *
+   * @var array
+   */
+  protected $_tabs = [];
+
   public function run() {
     // Set the page title
     CRM_Utils_System::setTitle(ts('Campaign Dashboard'));
