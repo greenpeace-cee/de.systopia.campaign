@@ -48,10 +48,14 @@ class CRM_CampaignManager_CampaignTree_Tree {
       $children = [];
       $new_nodes = [];
       $new_nodes[] = $root = $id;
-      $current_depth = 0;
+      // tree level of each queued campaign, $id is 0
+      $levels = [$root => 0];
 
-      while(!empty($new_nodes) && $current_depth <= $depth) {
+      while(!empty($new_nodes)) {
          $current_id = array_shift($new_nodes);
+         if ($levels[$current_id] > $depth) {
+            break;
+         }
          $campaign = CRM_Core_DAO::executeQuery($query, [1 => [$current_id, 'Integer']]);
 
          while ($campaign->fetch()) {
@@ -59,9 +63,9 @@ class CRM_CampaignManager_CampaignTree_Tree {
                throw new CRM_Core_Exception(ts("de.systopia.campaign: cycle detected! id: %1", [1 => $campaign->id, 'domain' => 'de.systopia.campaign']));
             }
             $new_nodes[] = $campaign->id;
+            $levels[$campaign->id] = $levels[$current_id] + 1;
             $children[$campaign->id] = $campaign->title;
          }
-         $current_depth++;
       }
 
 
@@ -151,10 +155,14 @@ class CRM_CampaignManager_CampaignTree_Tree {
 
      $new_nodes = [];
      $new_nodes[] = $root = $id;
-     $current_depth = 0;
+     // tree level of each queued campaign, $id is 0
+     $levels = [$root => 0];
 
-     while(!empty($new_nodes) && $current_depth <= $depth) {
+     while(!empty($new_nodes)) {
         $current_id = array_shift($new_nodes);
+        if ($levels[$current_id] > $depth) {
+           break;
+        }
         $campaign = CRM_Core_DAO::executeQuery($query, [1 => [$current_id, 'Integer']]);
 
         while ($campaign->fetch()) {
@@ -162,9 +170,9 @@ class CRM_CampaignManager_CampaignTree_Tree {
              throw new CRM_Core_Exception(ts("de.systopia.campaign: cycle detected! id: %1", [1 => $campaign->id, 'domain' => 'de.systopia.campaign']));
            }
            $new_nodes[] = $campaign->id;
+           $levels[$campaign->id] = $levels[$current_id] + 1;
            $children[] = ['id' => $campaign->id, 'name' => $campaign->title, 'parentid' => $campaign->parent_id];
         }
-        $current_depth++;
      }
 
     //  $arr = array(
