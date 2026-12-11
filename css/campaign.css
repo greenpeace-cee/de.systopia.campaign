@@ -207,6 +207,21 @@ linegraph .axis line {
     padding-left: 70px;
     text-indent: -20px;
 }
+/* Expand arrow of parent campaigns. It must not inherit the negative
+   text-indent of the cell, which moves it onto the campaign icon. The
+   spacing is set explicitly, so it is the same in every theme. */
+#crm-container td.crm-campaign-name span.show-children {
+    padding-left: 0;
+}
+#crm-container td.crm-campaign-name span.show-children::before {
+    display: inline-block;
+    width: 1em;
+    padding-right: 0;
+    margin-right: 0.5em;
+    text-align: center;
+    text-indent: 0;
+    float: none;
+}
 /* from civicrm.css: #crm-container .crm-group-name span.crm-editable-enabled { */
 #crm-container .crm-campaign-name span.crm-editable-enabled {
     text-indent: 0;
